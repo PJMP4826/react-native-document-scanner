@@ -10,4 +10,19 @@
     <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
     <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
 
+    <application>
+        <!--
+          Owns the ML Kit scanner session and persists its result to disk so a
+          scan is not lost when Android recreates the host activity/process
+          while the scanner is in the foreground. Transparent so the hand-off
+          does not flash a blank screen.
+        -->
+        <activity
+            android:name="com.docscanner.DocumentScannerProxyActivity"
+            android:exported="false"
+            android:excludeFromRecents="true"
+            android:launchMode="standard"
+            android:theme="@android:style/Theme.Translucent.NoTitleBar" />
+    </application>
+
 </manifest>

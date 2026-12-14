@@ -306,6 +306,23 @@ export function launchScanner(
   callback?: (result: ScanResult) => void
 ): Promise<ScanResult>;
 
+/**
+ * Directory (inside the app cache) where the Android proxy activity persists
+ * the result of a scan so it can be recovered after the app process is
+ * recreated while the ML Kit scanner is open.
+ *
+ * Android only. Read it with `expo-file-system` (`Paths.cache`).
+ */
+export const SCAN_CACHE_DIR: string;
+
+/**
+ * File name of the persisted scan result inside {@link SCAN_CACHE_DIR}.
+ *
+ * Android only. The file is JSON and should be deleted by the app after it has
+ * been consumed.
+ */
+export const PENDING_SCAN_RESULT_FILE: string;
+
 declare const DocumentScanner: {
   launchScanner: (
     options: ScanOptions,

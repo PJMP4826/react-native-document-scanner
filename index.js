@@ -18,6 +18,11 @@ if (!DocumentScannerModule) {
 
 export default DocumentScannerModule;
 
+// Android recovery buffer written by DocumentScannerProxyActivity.
+// Keep both values in sync with the Java constants in ScanResultStore.java.
+export const SCAN_CACHE_DIR = 'document-scanner';
+export const PENDING_SCAN_RESULT_FILE = 'pending-result.json';
+
 const DEFAULT_OPTIONS = {
   quality: 1,
   includeBase64: false,
