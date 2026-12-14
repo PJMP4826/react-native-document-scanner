@@ -19,7 +19,6 @@
   ],
   "scripts": {
     "test": "echo \"Error: no test specified\" && exit 1",
-    "prepare": "echo \"✅ Installing dependencies...\"",
     "prepublishOnly": "echo \"📦 Preparing package for publishing...\" && npm pack --dry-run",
     "postpublish": "echo \"🎉 Published successfully! Don't forget to: git push && git push --tags\""
   },

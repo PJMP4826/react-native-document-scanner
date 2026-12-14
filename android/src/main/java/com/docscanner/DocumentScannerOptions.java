@@ -86,6 +86,17 @@ public final class DocumentScannerOptions {
         return options;
     }
 
+    public static DocumentScannerOptions fromJson(String json) {
+        if (json == null) {
+            return new DocumentScannerOptions();
+        }
+        try {
+            return fromJson(new JSONObject(json));
+        } catch (JSONException e) {
+            return new DocumentScannerOptions();
+        }
+    }
+
     public JSONObject toJson() {
         JSONObject json = new JSONObject();
         try {
